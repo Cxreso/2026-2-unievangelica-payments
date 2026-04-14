@@ -5,22 +5,25 @@ def calcular_desconto(valor, taxa_desconto):
     desconto = valor * (taxa_desconto / 100)
     return valor - desconto
 
+
 def aplicar_juros_atraso(valor, dias_atraso):
     """Aplica juros simples de 1% ao dia."""
     juros = valor * (0.01 * dias_atraso)
     return valor + juros
 
+
 def validar_metodo_pagamento(metodo):
     """Valida se o método de pagamento é aceito."""
-    metodos_aceitos = ["pix", "cartao_credito", "cartao_debito", "boleto"]
+    metodos_aceitos = ["pix", "cartao", "cartao_credito", "cartao_debito", "boleto"]
     return metodo.lower() in metodos_aceitos
 
 def processar_reembolso(valor_pago, valor_reembolso):
-    """Verifica se o reembolso é válido e retorna o saldo restante.
-    Retorna -1 caso o reembolso solicitado seja maior que o pago."""
+    """Verifica se o reembolso é válido.
+    Retorna o valor do reembolso ou -1 se inválido."""
     if valor_reembolso > valor_pago:
-        return -1 
-    return valor_pago - valor_reembolso
+        return -1
+    return valor_reembolso
+
 
 if __name__ == "__main__":
     print("=== Sistema de Teste Interativo de Pagamentos ===")
@@ -56,7 +59,7 @@ if __name__ == "__main__":
             if resultado == -1:
                 print(">>> Reembolso inválido: valor solicitado maior que o pago.")
             else:
-                print(f">>> Saldo restante: R$ {resultado:.2f}")
+                print(f">>> Valor reembolsado: R$ {resultado:.2f}")
         
         elif opcao == "0":
             break
